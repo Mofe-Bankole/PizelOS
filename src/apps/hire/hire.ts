@@ -3,7 +3,7 @@ const KEY = "pizelos:hire-draft";
 const store = {
   read(): Record<string, string | string[]> | null {
     try {
-      return JSON.parse(localStorage.getItem(KEY) ?? "null");
+      return JSON.parse(localStorage.getItem(KEY) ?? "unset");
     } catch {
       return null;
     }
@@ -29,6 +29,7 @@ export function initHire(win: HTMLElement) {
       budget: get("budget"),
       timeline: get("timeline"),
       from: get("from"),
+      subject: get("subject"),
       project: get("project"),
       reply: get("reply"),
       refs: get("refs"),
@@ -40,13 +41,14 @@ export function initHire(win: HTMLElement) {
   const compose = () => {
     const v = values();
     const lines = ["Hi Pizelxx! New commission brief:", ""];
-    lines.push(`Need: ${v.need.length ? v.need.join(", ") : "…"}`);
-    lines.push(`Budget: ${v.budget}`);
-    lines.push(`Timeline: ${v.timeline}`);
-    if (v.project) lines.push(`Project: ${v.project}`);
-    if (v.reply) lines.push(`Reply to: ${v.reply}`);
-    if (v.details) lines.push("", "Details:", v.details);
-    if (v.refs) lines.push("", "References:", v.refs);
+    if (v.subject) lines.push(`Subject : ${v.subject}`);
+    lines.push(`Need : ${v.need.length ? v.need.join(", ") : "…"}`);
+    lines.push(`Budget : ${v.budget}`);
+    lines.push(`Timeline : ${v.timeline}`);
+    if (v.project) lines.push(`Project : ${v.project}`);
+    if (v.reply) lines.push(`Reply to : ${v.reply}`);
+    if (v.details) lines.push("", "Details :", v.details);
+    if (v.refs) lines.push("", "References :", v.refs);
     lines.push("", `— ${v.from || "…"}`, `Sent from ${location.host}`);
     return lines.join("\n");
   };
@@ -107,7 +109,7 @@ export function initHire(win: HTMLElement) {
     const channel = form.querySelector<HTMLInputElement>('input[name="via"]:checked')!;
     const href = channel.dataset.href!;
     if (v.via === "email") {
-      location.href = `mailto:${href}?subject=${encodeURIComponent(`Commission brief from ${v.from}`)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${href}?subject=${encodeURIComponent(v.subject || `Commission brief from ${v.from}`)}&body=${encodeURIComponent(body)}`;
       say("Your mail app should open with the brief filled in.");
       return;
     }

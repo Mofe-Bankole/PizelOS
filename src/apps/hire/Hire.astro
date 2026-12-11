@@ -3,7 +3,7 @@ import Window from "../../shell/Window/Window.astro";
 import profile from "../../data/profile.json";
 import { svg } from "../glyphs";
 
-const needs = ["PFP / avatar", "Banner / header", "Meme pack", "Brand kit", "Poster / flyer", "Something else"];
+const needs = ["PFP / avatar", "Banner / header", "Meme pack", "Brand kit", "Poster / flyer", "Book Cover" , "Promotional Art" , "Merch","Something else"];
 const budgets = ["Under $100", "$100–300", "$300–1k", "$1k+", "Let's talk"];
 const timelines = ["ASAP", "1–2 weeks", "This month", "Flexible"];
 const channels = [
@@ -46,7 +46,16 @@ const channels = [
         <div class="hire-chips">
           {timelines.map((t, i) => <label class="hire-chip"><input type="radio" name="timeline" value={t} checked={i === timelines.length - 1} /><span>{t}</span></label>)}
         </div>
+       
       </fieldset>
+
+      <fieldset class="hire-group">
+        <label class="hire-field">
+          <span>Subject</span>
+          <input name="subject" type="text" />
+        </label>
+      </fieldset>
+      
 
       <div class="hire-fields">
         <label class="hire-field">

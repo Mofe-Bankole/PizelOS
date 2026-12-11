@@ -4,12 +4,12 @@
   "role": "Web3 designer",
   "x": "https://x.com/Pizelxx",
   "email": "",
-  "telegram": "",
-  "discord": "",
+  "telegram": "https://t.me/korededsgn",
+  "discord": "Pizelxx",
   "available": true,
   "bio": [
     "Placeholder bio — replace with Pizelxx's own words.",
     "Memes, banners, PFPs and brand art for web3 communities, built layer by layer in Photoshop."
   ],
-  "tools": ["Photoshop"]
+  "tools": ["Photoshop", "Figma"]
 }

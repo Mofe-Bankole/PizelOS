@@ -1212,6 +1212,7 @@
 
 .hire-field {
   display: grid;
+  cursor :auto;
   align-content: start;
 }
 
@@ -1365,4 +1366,9 @@
   .gallery-filters {
     display: none;
   }
+}
+
+/* Universal Pointers */
+button{
+  cursor: pointer;
 }

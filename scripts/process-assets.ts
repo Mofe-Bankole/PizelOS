@@ -19,9 +19,9 @@ import { extractLayers, readComposite } from "./lib/psd.ts";
 import { exists, fmtMs, hashBuffer, hashFile, slugify, titleCase } from "./lib/util.ts";
 
 sharp.cache(false);
-
+const defaultFs = "utf8"
 const ROOT = path.resolve(import.meta.dirname, "..");
-const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "assets.config.json"), "utf8"));
+const cfg = JSON.parse(await fs.readFile(path.join(ROOT, "assets.config.json"), defaultFs));
 const SRC = path.join(ROOT, cfg.source);
 const OUT = path.join(ROOT, cfg.out);
 const DATA = path.join(ROOT, cfg.data);
@@ -219,6 +219,7 @@ async function processLayers(p: Piece, buf?: Buffer): Promise<NonNullable<MediaI
   }
   return { source: { file: path.relative(SRC, p.psd!), size: st.size, mtimeMs: st.mtimeMs, hash }, canvas, items: out, warnings };
 }
+
 
 // ---------- helpers ----------
 async function sameSource(file: string, s: SourceInfo) {
